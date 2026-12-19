@@ -153,6 +153,7 @@
           <div class="hero-actions">
             <button class="button primary" id="bbnLogin" type="button">Войти</button>
             <button class="button secondary" id="bbnRegister" type="button">Регистрация</button>
+            <button class="button secondary" id="bbnResetPass" type="button">Сброс пароля</button>
           </div>
           <p class="muted-note">После регистрации проверь почту (и папку «Спам»).</p>
         </div>
@@ -222,7 +223,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, sendEmailVerification, signOut
+      createUserWithEmailAndPassword, sendEmailVerification,
+      sendPasswordResetEmail, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
@@ -243,6 +245,12 @@
 
     let currentUser = null, profile = null, isGod = false, unsubProfile = null;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const authMessage = (e, fallback) => ({
+      "auth/email-already-in-use": "Этот email уже зарегистрирован. Нажми «Войти» или восстанови пароль.",
+      "auth/invalid-credential": "Неверный email или пароль.",
+      "auth/weak-password": "Пароль должен быть не короче 6 символов.",
+      "auth/invalid-email": "Проверь формат email."
+    }[e?.code] || e?.message || fallback);
 
     async function compressBase85(file) {
       const bmp = await createImageBitmap(file);
@@ -293,13 +301,21 @@
         await setDoc(doc(db, "users", cred.user.uid), { nickname: nick, isBanned: false, postsCount: 0, imagesCount: 0, role: "player" });
         await sendEmailVerification(cred.user);
         alert("Аккаунт создан, письмо подтверждения отправлено.");
-      } catch (e) {
-  alert(e?.code === "auth/email-already-in-use"
-    ? "Этот email уже зарегистрирован. Нажми «Войти»."
-    : (e?.message || "Ошибка регистрации."));
-}
+      } catch (e) { alert(authMessage(e, "Ошибка регистрации.")); }
     };
-    $("bbnLogin").onclick = async () => { try { await signInWithEmailAndPassword(auth, $("bbnEmail").value.trim(), $("bbnPass").value); } catch (e) { alert(e.message); } };
+
+    $("bbnLogin").onclick = async () => {
+      try { await signInWithEmailAndPassword(auth, $("bbnEmail").value.trim(), $("bbnPass").value); }
+      catch (e) { alert(authMessage(e, "Ошибка входа.")); }
+    };
+
+    $("bbnResetPass")?.addEventListener("click", async () => {
+      const email = $("bbnEmail").value.trim();
+      if (!email) return alert("Сначала введи email.");
+      try { await sendPasswordResetEmail(auth, email); alert("Письмо для сброса пароля отправлено."); }
+      catch (e) { alert(authMessage(e, "Не удалось отправить письмо.")); }
+    });
+
     $("bbnLogout").onclick = () => signOut(auth);
     $("bbnResend").onclick = async () => { if (currentUser) { await sendEmailVerification(currentUser); alert("Отправлено повторно."); } };
 
