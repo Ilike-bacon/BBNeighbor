@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ByeByeNeighbor — Сообщество и баг-репорты</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --card: #1a1d24;
+      --border: #2a2f3a;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #ff5722;
+      --gold: #f5b942;
+      --danger: #e53935;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    h2, h3 { margin-top: 0; }
+    input, textarea, button {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #121418; color: var(--text); font-size: 14px; margin-bottom: 10px;
+    }
+    button { background: var(--accent); border: none; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    button.secondary { background: #2c313c; }
+    button.danger { background: var(--danger); width: auto; padding: 6px 10px; font-size: 12px; }
+    button.small { width: auto; padding: 6px 10px; font-size: 12px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+    .post { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .post:last-child { border-bottom: none; }
+    .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .god-badge {
+      background: rgba(245, 185, 66, 0.15); color: var(--gold);
+      border: 1px solid var(--gold); padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    }
+    .post img { max-width: 100%; max-height: 480px; border-radius: 8px; margin-top: 8px; display: block; }
+    .post-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .alert { background: rgba(255, 87, 34, 0.15); border: 1px solid var(--accent); padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Сообщество ByeByeNeighbor</h2>
+
+  <!-- БЛОК ВХОДА / РЕГИСТРАЦИИ -->
+  <div id="authBox" class="card">
+    <h3>Вход или регистрация</h3>
+    <input type="text" id="nicknameInput" placeholder="Никнейм (только для регистрации, до 20 символов)" maxlength="20" />
+    <input type="email" id="emailInput" placeholder="Email" />
+    <input type="password" id="passwordInput" placeholder="Пароль (минимум 6 символов)" />
+    <div class="row">
+      <button id="loginBtn">Войти</button>
+      <button id="registerBtn" class="secondary">Зарегистрироваться</button>
+    </div>
+    <p class="muted">При регистрации на почту придёт ссылка подтверждения (проверь папку «Спам»).</p>
+  </div>
+
+  <!-- ПАНЕЛЬ АВТОРИЗОВАННОГО ИГРОКА -->
+  <div id="userPanel" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <strong id="userDisplay">Игрок</strong>
+          <div class="muted" id="limitsDisplay">Постов: 0/10 · Картинок: 0/2</div>
+        </div>
+        <button id="logoutBtn" class="secondary small">Выйти</button>
+      </div>
+      <div id="verifyWarning" class="alert hidden" style="margin-top: 10px;">
+        Почта не подтверждена! Перейди по ссылке из письма, затем обнови страницу, чтобы писать посты.
+        <button id="resendBtn" class="small" style="margin-top: 6px;">Отправить письмо ещё раз</button>
+      </div>
+      <div id="banWarning" class="alert hidden" style="margin-top: 10px; border-color: var(--danger);">
+        Ваш аккаунт заблокирован модератором.
+      </div>
+    </div>
+
+    <!-- ФОРМА НОВОГО ПОСТА -->
+    <div id="createPostCard" class="card">
+      <h3>Новый пост</h3>
+      <textarea id="postText" rows="2" maxlength="100" placeholder="Напиши сообщение (до 100 символов)..."></textarea>
+      <div class="row">
+        <input type="file" id="postImage" accept="image/png, image/jpeg, image/webp" />
+        <span class="muted" id="charCounter">0 / 100</span>
+      </div>
+      <button id="publishPostBtn">Опубликовать пост</button>
+    </div>
+
+    <!-- ФОРМА ЖАЛОБЫ НА ИГРУ -->
+    <div id="bugReportCard" class="card">
+      <h3>Сообщить о баге / жалоба на игру</h3>
+      <textarea id="bugText" rows="3" maxlength="1000" placeholder="Опиши проблему подробно (до 1000 символов). Видит только создатель игры..."></textarea>
+      <button id="sendBugBtn" class="secondary">Отправить разработчику</button>
+    </div>
+
+    <!-- СЕКРЕТНАЯ ПАНЕЛЬ ЖАЛОБ ДЛЯ GOD OF BBN -->
+    <div id="godReportsCard" class="card hidden" style="border-color: var(--gold);">
+      <h3 style="color: var(--gold);">👑 Входящие жалобы на игру (видишь только ты)</h3>
+      <div id="godReportsList" class="muted">Загрузка...</div>
+    </div>
+  </div>
+
+  <!-- ОБЩАЯ ЛЕНТА ПОСТОВ -->
+  <div class="card">
+    <h3>Лента игроков</h3>
+    <div id="postsFeed" class="muted">Загрузка постов...</div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import {
+    getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+    createUserWithEmailAndPassword, sendEmailVerification, signOut
+  } from "https://gstatic.com";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+    collection, addDoc, query, orderBy, limit, onSnapshot,
+    serverTimestamp, increment, arrayUnion
+  } from "https://gstatic.com";
+
+  // 1. ВСТАВЬ СЮДА СВОЙ firebaseConfig ИЗ НАСТРОЕК FIREBASE
+  const firebaseConfig = {
+    apiKey: "ВСТАВЬ_СВОЙ_API_KEY",
+    authDomain: "ВСТАВЬ_СВОЙ_AUTH_DOMAIN",
+    projectId: "ВСТАВЬ_СВОЙ_PROJECT_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let currentProfile = null;
+  let isGod = false;
+
+  // === СЖАТИЕ ДО 480px В WEBP + BASE85 ===
+  async function compressAndEncodeBase85(file) {
+    const bitmap = await createImageBitmap(file);
+    const maxSide = 480;
+    let { width, height } = bitmap;
+    if (width > maxSide || height > maxSide) {
+      if (width > height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+      else { width = Math.round((width * maxSide) / height); height = maxSide; }
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = width; canvas.height = height;
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, width, height);
+    const blob = await new Promise(res => canvas.toBlob(res, "image/webp", 0.75));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+
+    let out = "";
+    const pad = (4 - (bytes.length % 4)) % 4;
+    const padded = new Uint8Array(bytes.length + pad);
+    padded.set(bytes);
+    for (let i = 0; i < padded.length; i += 4) {
+      let num = ((padded[i] << 24) | (padded[i + 1] << 16) | (padded[i + 2] << 8) | padded[i + 3]) >>> 0;
+      if (num === 0 && i + 4 <= bytes.length) { out += "z"; }
+      else {
+        let chunk = "";
+        for (let j = 0; j < 5; j++) { chunk = String.fromCharCode((num % 85) + 33) + chunk; num = Math.floor(num / 85); }
+        out += i + 4 > bytes.length ? chunk.slice(0, 5 - pad) : chunk;
+      }
+    }
+    return out;
+  }
+
+  function decodeBase85ToUrl(str) {
+    const expanded = str.replace(/z/g, "!!!!!");
+    const pad = (5 - (expanded.length % 5)) % 5;
+    const padded = expanded + "u".repeat(pad);
+    const bytes = [];
+    for (let i = 0; i < padded.length; i += 5) {
+      let num = 0;
+      for (let j = 0; j < 5; j++) num = num * 85 + (padded.charCodeAt(i + j) - 33);
+      bytes.push((num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255);
+    }
+    return URL.createObjectURL(new Blob([new Uint8Array(bytes.slice(0, bytes.length - pad))], { type: "image/webp" }));
+  }
+
+  // === АВТОРИЗАЦИЯ ===
+  document.getElementById("registerBtn").onclick = async () => {
+    const email = document.getElementById("emailInput").value.trim();
+    const pass = document.getElementById("passwordInput").value;
+    const nick = document.getElementById("nicknameInput").value.trim() || "Игрок";
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        nickname: nick.slice(0, 20),
+        isBanned: false,
+        postsCount: 0,
+        imagesCount: 0,
+        role: "player"
+      });
+      await sendEmailVerification(cred.user);
+      alert("Аккаунт создан! Письмо для подтверждения отправлено на почту.");
+    } catch (e) { alert("Ошибка регистрации: " + e.message); }
+  };
+
+  document.getElementById("loginBtn").onclick = async () => {
+    const email = document.getElementById("emailInput").value.trim();
+    const pass = document.getElementById("passwordInput").value;
+    try { await signInWithEmailAndPassword(auth, email, pass); }
+    catch (e) { alert("Ошибка входа: " + e.message); }
+  };
+
+  document.getElementById("logoutBtn").onclick = () => signOut(auth);
+  document.getElementById("resendBtn").onclick = async () => {
+    if (currentUser) { await sendEmailVerification(currentUser); alert("Письмо отправлено повторно!"); }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (!user) {
+      document.getElementById("authBox").classList.remove("hidden");
+      document.getElementById("userPanel").classList.add("hidden");
+      isGod = false;
+      return;
+    }
+
+    document.getElementById("authBox").classList.add("hidden");
+    document.getElementById("userPanel").classList.remove("hidden");
+
+    const userRef = doc(db, "users", user.uid);
+    let snap = await getDoc(userRef);
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        nickname: "Игрок",
+        isBanned: false,
+        postsCount: 0,
+        imagesCount: 0,
+        role: "player"
+      });
+      snap = await getDoc(userRef);
+    }
+
+    onSnapshot(userRef, (docSnap) => {
+      currentProfile = docSnap.data();
+      isGod = currentProfile.role === "god";
+      document.getElementById("userDisplay").innerHTML = isGod
+        ? `<span class="god-badge">👑 God of BBN</span>`
+        : escapeHtml(currentProfile.nickname);
+      document.getElementById("limitsDisplay").textContent = isGod
+        ? "Режим создателя (без лимитов)"
+        : `Постов: ${currentProfile.postsCount}/10 · Картинок: ${currentProfile.imagesCount}/2`;
+
+      document.getElementById("verifyWarning").classList.toggle("hidden", user.emailVerified || isGod);
+      document.getElementById("banWarning").classList.toggle("hidden", !currentProfile.isBanned);
+      document.getElementById("createPostCard").classList.toggle("hidden", currentProfile.isBanned);
+      document.getElementById("bugReportCard").classList.toggle("hidden", currentProfile.isBanned);
+
+      if (isGod) {
+        document.getElementById("godReportsCard").classList.remove("hidden");
+        loadGodReports();
+      }
+    });
+  });
+
+  // === СЧЁТЧИК СИМВОЛОВ И ПУБЛИКАЦИЯ ===
+  const postTextEl = document.getElementById("postText");
+  postTextEl.oninput = () => {
+    document.getElementById("charCounter").textContent = `${postTextEl.value.length} / 100`;
+  };
+
+  document.getElementById("publishPostBtn").onclick = async () => {
+    if (!currentUser || !currentProfile) return;
+    const text = postTextEl.value.trim();
+    const file = document.getElementById("postImage").files[0];
+
+    if (!text) return alert("Напиши текст поста!");
+    if (!isGod && currentProfile.postsCount >= 10) return alert("Достигнут лимит 10 постов! Удали старый пост.");
+    if (!isGod && file && currentProfile.imagesCount >= 2) return alert("Достигнут лимит 2 картинки на аккаунт!");
+
+    const btn = document.getElementById("publishPostBtn");
+    btn.disabled = true;
+    btn.textContent = "Публикация...";
+
+    try {
+      const hasImage = Boolean(file);
+      const postRef = await addDoc(collection(db, "posts"), {
+        authorId: currentUser.uid,
+        authorName: isGod ? "God of BBN" : currentProfile.nickname,
+        isGodPost: isGod,
+        text: text.slice(0, 100),
+        hasImage,
+        reportsCount: 0,
+        reportedBy: [],
+        createdAt: serverTimestamp()
+      });
+
+      if (hasImage) {
+        const base85 = await compressAndEncodeBase85(file);
+        await setDoc(doc(db, "post_images", postRef.id), {
+          authorId: currentUser.uid,
+          base85
+        });
+      }
+
+      await updateDoc(doc(db, "users", currentUser.uid), {
+        postsCount: increment(1),
+        imagesCount: increment(hasImage ? 1 : 0),
+        lastActionAt: serverTimestamp()
+      });
+
+      postTextEl.value = "";
+      document.getElementById("postImage").value = "";
+      document.getElementById("charCounter").textContent = "0 / 100";
+    } catch (e) {
+      alert("Не удалось опубликовать (возможно, не прошла минута с прошлого поста или не подтверждена почта): " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Опубликовать пост";
+    }
+  };
+
+  // === ЖАЛОБА НА ИГРУ ===
+  document.getElementById("sendBugBtn").onclick = async () => {
+    const text = document.getElementById("bugText").value.trim();
+    if (!text) return alert("Опиши проблему!");
+
+    try {
+      await addDoc(collection(db, "game_reports"), {
+        authorId: currentUser.uid,
+        authorName: currentProfile.nickname,
+        text: text.slice(0, 1000),
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("bugText").value = "";
+      alert("Жалоба отправлена создателю игры!");
+    } catch (e) {
+      alert("Ошибка отправки: " + e.message);
+    }
+  };
+
+  // === ЛЕНТА ПОСТОВ И МОДЕРАЦИЯ ===
+  const q = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(30));
+  onSnapshot(q, async (snapshot) => {
+    const feed = document.getElementById("postsFeed");
+    feed.innerHTML = "";
+    if (snapshot.empty) {
+      feed.textContent = "Пока нет ни одного поста.";
+      return;
+    }
+
+    for (const docSnap of snapshot.docs) {
+      const p = docSnap.data();
+      const postId = docSnap.id;
+      const div = document.createElement("div");
+      div.className = "post";
+
+      const badge = p.isGodPost
+        ? `<span class="god-badge">👑 God of BBN</span>`
+        : `<strong>${escapeHtml(p.authorName || "Игрок")}</strong>`;
+
+      div.innerHTML = `
+        <div class="post-header">
+          <div>${badge}</div>
+          <span class="muted">${p.reportsCount > 0 && isGod ? `⚠️ Жалоб: ${p.reportsCount}` : ""}</span>
+        </div>
+        <div>${escapeHtml(p.text)}</div>
+        <div id="img-${postId}"></div>
+        <div class="post-actions" id="act-${postId}"></div>
+      `;
+      feed.appendChild(div);
+
+      // Подгрузка Base85 картинки
+      if (p.hasImage) {
+        getDoc(doc(db, "post_images", postId)).then((imgSnap) => {
+          if (imgSnap.exists()) {
+            const img = document.createElement("img");
+            img.src = decodeBase85ToUrl(imgSnap.data().base85);
+            document.getElementById(`img-${postId}`).appendChild(img);
+          }
+        });
+      }
+
+      // Кнопки действий
+      const actions = document.getElementById(`act-${postId}`);
+      if (currentUser) {
+        // Кнопка удаления для автора или God of BBN
+        if (currentUser.uid === p.authorId || isGod) {
+          const delBtn = document.createElement("button");
+          delBtn.className = "danger";
+          delBtn.textContent = "Удалить пост";
+          delBtn.onclick = async () => {
+            if (!confirm("Точно удалить пост навсегда?")) return;
+            await deleteDoc(doc(db, "posts", postId));
+            if (p.hasImage) await deleteDoc(doc(db, "post_images", postId));
+            await updateDoc(doc(db, "users", p.authorId), {
+              postsCount: increment(-1),
+              imagesCount: increment(p.hasImage ? -1 : 0)
+            });
+          };
+          actions.appendChild(delBtn);
+        }
+
+        // Кнопка "Пожаловаться"
+        if (currentUser.uid !== p.authorId && !p.isGodPost) {
+          const repBtn = document.createElement("button");
+          repBtn.className = "secondary small";
+          repBtn.textContent = "Пожаловаться";
+          repBtn.onclick = async () => {
+            await updateDoc(doc(db, "posts", postId), {
+              reportsCount: increment(1),
+              reportedBy: arrayUnion(currentUser.uid)
+            });
+            alert("Жалоба отправлена!");
+          };
+          actions.appendChild(repBtn);
+        }
+
+        // Кнопка БАН только для God of BBN
+        if (isGod && p.authorId !== currentUser.uid) {
+          const banBtn = document.createElement("button");
+          banBtn.className = "danger";
+          banBtn.textContent = "Хотя... БАН 🔨";
+          banBtn.onclick = async () => {
+            if (!confirm(`Забанить игрока ${p.authorName} и удалить этот пост?`)) return;
+            await updateDoc(doc(db, "users", p.authorId), { isBanned: true });
+            await deleteDoc(doc(db, "posts", postId));
+            if (p.hasImage) await deleteDoc(doc(db, "post_images", postId));
+            alert("Игрок забанен, пост уничтожен!");
+          };
+          actions.appendChild(banBtn);
+        }
+      }
+    }
+  });
+
+  // === ЗАГРУЗКА ЖАЛОБ НА ИГРУ ДЛЯ GOD OF BBN ===
+  function loadGodReports() {
+    const rq = query(collection(db, "game_reports"), orderBy("createdAt", "desc"), limit(50));
+    onSnapshot(rq, (snap) => {
+      const box = document.getElementById("godReportsList");
+      box.innerHTML = "";
+      if (snap.empty) {
+        box.textContent = "Жалоб пока нет.";
+        return;
+      }
+      snap.forEach((d) => {
+        const r = d.data();
+        const item = document.createElement("div");
+        item.className = "post";
+        item.innerHTML = `<strong>${escapeHtml(r.authorName)}</strong>: ${escapeHtml(r.text)} `;
+        const del = document.createElement("button");
+        del.className = "danger";
+        del.textContent = "Закрыть";
+        del.onclick = () => deleteDoc(doc(db, "game_reports", d.id));
+        item.appendChild(del);
+        box.appendChild(item);
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[m]));
+  }
+</script>
+</body>
+</html>
