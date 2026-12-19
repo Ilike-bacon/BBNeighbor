@@ -1,107 +1,430 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141d"><meta name="description" content="Фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha: три акта, подвал с проклятыми узниками, головоломки и концовки. Сюжет, гайд, версии и скачивание."><title>ByeByeNeighbor — фанатская 2D-игра о побеге от соседа</title><link rel="canonical" href="https://ilike-bacon.github.io/BBNeighbor/"><meta property="og:type" content="website"><meta property="og:site_name" content="ByeByeNeighbor"><meta property="og:title" content="ByeByeNeighbor — фанатская 2D-игра о побеге от соседа"><meta property="og:description" content="Фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha: три акта, подвал с проклятыми узниками, головоломки и концовки. Сюжет, гайд, версии и скачивание."><meta property="og:image" content="https://ilike-bacon.github.io/BBNeighbor/assets/game-title.webp"><meta property="og:url" content="https://ilike-bacon.github.io/BBNeighbor/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site-v3.css?v=7"><link rel="stylesheet" href="site-v7.css?v=7"></head>
-<body data-page="home"><a class="skip-link" href="#content">К содержимому</a><div class="read-progress" id="readProgress" aria-hidden="true"></div><header class="topbar"><a class="brand" href="index.html" aria-label="ByeByeNeighbor — главная"><span class="brand-stamp">BB</span><span class="brand-word">ByeBye<span class="gold">Neighbor</span></span></a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="main-nav" id="mainNav" aria-label="Основная навигация"><a class="nav-tab active" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/><path d="M1 10 12 1l11 9"/></svg><span>Главная</span></a>
-<a class="nav-tab" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Об игре</span></a>
-<a class="nav-tab" href="story.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7"/></svg><span>Сюжет</span></a>
-<a class="nav-tab" href="acts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z"/><path d="M8 3v18M4 8h4M4 13h4M4 18h4M12 8h5M12 13h5M12 18h5"/></svg><span>Акты</span></a>
-<a class="nav-tab" href="characters.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1.5a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Персонажи</span></a>
-<a class="nav-tab" href="guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Гайд</span></a>
-<a class="nav-tab" href="versions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M4.5 9A8 8 0 1 1 4 15"/><path d="M12 7v5l3 2"/></svg><span>Версии</span></a>
-<a class="nav-tab" href="facts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg><span>Факты</span></a>
-<a class="nav-tab" href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Галерея</span></a>
-<a class="nav-tab" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg><span>Скачать</span></a><a class="nav-tab" href="community.html"><span>Сообщество</span></a>
-</nav></header>
-<section class="section community-section" id="community">
-  <div class="section-head">
-    <span class="eyebrow">ИГРОКИ И БАГ-РЕПОРТЫ</span>
-    <h2>Сообщество <em>ByeByeNeighbor</em></h2>
-    <p>Лента постов, скриншоты и отправка баг-репортов разработчику.</p>
-  </div>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <meta name="description" content="Фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha: три акта, подвал с проклятыми узниками, головоломки и концовки. Сюжет, гайд, версии и скачивание.">
+  <title>ByeByeNeighbor — фанатская 2D-игра о побеге от соседа</title>
+  <link rel="canonical" href="https://ilike-bacon.github.io/BBNeighbor/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ByeByeNeighbor">
+  <meta property="og:title" content="ByeByeNeighbor — фанатская 2D-игра о побеге от соседа">
+  <meta property="og:description" content="Фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha: три акта, подвал с проклятыми узниками, головоломки и концовки. Сюжет, гайд, версии и скачивание.">
+  <meta property="og:image" content="https://ilike-bacon.github.io/BBNeighbor/assets/game-title.webp">
+  <meta property="og:url" content="https://ilike-bacon.github.io/BBNeighbor/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site-v3.css?v=7">
+  <link rel="stylesheet" href="site-v7.css?v=7">
+  <style>
+    .community-wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
+    .bbn-card{padding:22px;border:1px solid #354154;border-radius:14px;background:linear-gradient(145deg,#202a39,#151b26)}
+    .bbn-card h3{margin:0 0 12px}
+    .bbn-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .bbn-card input,.bbn-card textarea{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:9px;border:1px solid #3b485b;background:#10151f;color:var(--text)}
+    .bbn-top,.bbn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .bbn-form{margin-top:14px}
+    .bbn-bug{margin-top:14px}
+    .bbn-god{margin-top:16px;padding-top:14px;border-top:1px solid #354154}
+    .bbn-post{padding:12px 0;border-bottom:1px solid #2b3545}
+    .bbn-post:last-child{border-bottom:none}
+    .bbn-post img{max-width:100%;max-height:360px;border-radius:10px;margin-top:8px;display:block}
+    .bbn-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .bbn-badge{padding:2px 8px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:800}
+    @media(max-width:650px){.bbn-grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#content">К содержимому</a>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
-  <div class="community-wrap">
-    <div id="bbnAuthBox" class="bbn-card">
-      <h3>Вход или регистрация</h3>
-      <div class="bbn-grid-2">
-        <input type="text" id="bbnNick" maxlength="20" placeholder="Никнейм (для регистрации)">
-        <input type="email" id="bbnEmail" placeholder="Email">
-      </div>
-      <input type="password" id="bbnPass" placeholder="Пароль (от 6 символов)">
-      <div class="hero-actions">
-        <button class="button primary" id="bbnLogin" type="button">Войти</button>
-        <button class="button secondary" id="bbnRegister" type="button">Регистрация</button>
-      </div>
-      <p class="muted-note">После регистрации проверь почту (и папку «Спам»).</p>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ByeByeNeighbor — главная">
+      <span class="brand-stamp">BB</span>
+      <span class="brand-word">ByeBye<span class="gold">Neighbor</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a class="nav-tab active" aria-current="page" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/><path d="M1 10 12 1l11 9"/></svg><span>Главная</span></a>
+      <a class="nav-tab" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>Об игре</span></a>
+      <a class="nav-tab" href="story.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7"/></svg><span>Сюжет</span></a>
+      <a class="nav-tab" href="acts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z"/><path d="M8 3v18M4 8h4M4 13h4M4 18h4M12 8h5M12 13h5M12 18h5"/></svg><span>Акты</span></a>
+      <a class="nav-tab" href="characters.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1.5a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Персонажи</span></a>
+      <a class="nav-tab" href="guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Гайд</span></a>
+      <a class="nav-tab" href="versions.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M4.5 9A8 8 0 1 1 4 15"/><path d="M12 7v5l3 2"/></svg><span>Версии</span></a>
+      <a class="nav-tab" href="facts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg><span>Факты</span></a>
+      <a class="nav-tab" href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Галерея</span></a>
+      <a class="nav-tab" href="#community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Сообщество</span></a>
+      <a class="nav-tab" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg><span>Скачать</span></a>
+    </nav>
+  </header>
 
-    <div id="bbnUserPanel" class="bbn-card" hidden>
-      <div class="bbn-top">
-        <div>
-          <strong id="bbnUserName">Игрок</strong>
-          <div class="muted" id="bbnLimits">Постов: 0/10 · Картинок: 0/2</div>
+  <main id="content">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> НЕОФИЦИАЛЬНЫЙ ФАНАТСКИЙ ПРОЕКТ</span>
+        <h1>ByeBye<span>Neighbor</span></h1>
+        <h2>Сбеги от соседа. Выживи в его доме.</h2>
+        <p>ByeByeNeighbor — фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha. Это самостоятельный проект Dmitriy, созданный в сотрудничестве с Claude: от первых экспериментов с домом до сборки с тремя актами.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg> Скачать игру</a>
+          <a class="button secondary" href="about.html">Об игре <span aria-hidden="true">↗</span></a>
         </div>
-        <button class="button secondary" id="bbnLogout" type="button">Выйти</button>
-      </div>
-      <div id="bbnVerify" class="notice" hidden>
-        Почта не подтверждена. <button class="link-btn" id="bbnResend" type="button">Отправить письмо ещё раз</button>
-      </div>
-      <div id="bbnBan" class="notice" hidden>Аккаунт заблокирован модератором.</div>
-
-      <form id="bbnPostForm" class="bbn-form">
-        <textarea id="bbnPostText" rows="2" maxlength="100" placeholder="Новый пост (до 100 символов)..."></textarea>
-        <div class="bbn-row">
-          <input type="file" id="bbnPostImg" accept="image/png,image/jpeg,image/webp">
-          <span class="muted" id="bbnCounter">0 / 100</span>
-          <button class="button primary" id="bbnPublish" type="submit">Опубликовать</button>
+        <div class="hero-stats">
+          <span><b>0.1</b><small>ТЕКУЩАЯ ВЕРСИЯ</small></span>
+          <span><b>Dmitriy</b><small>РАЗРАБОТЧИК</small></span>
+          <span><b>2D</b><small>ФОРМАТ ИГРЫ</small></span>
         </div>
-      </form>
-
-      <details class="special-box bbn-bug">
-        <summary>Сообщить о баге разработчику</summary>
-        <textarea id="bbnBugText" rows="3" maxlength="1000" placeholder="Опиши баг (до 1000 символов)..."></textarea>
-        <button class="button secondary" id="bbnSendBug" type="button">Отправить</button>
-      </details>
-
-      <div id="bbnGodReports" class="bbn-god" hidden>
-        <h3>Входящие баг-репорты (God of BBN)</h3>
-        <div id="bbnGodList" class="muted">Загрузка…</div>
       </div>
-    </div>
+      <div class="hero-picture">
+        <div class="hero-orbit"></div>
+        <img class="neighbor-cutout" src="assets/neighbor-art.png" alt="Сосед выглядывает из-за двери" decoding="async">
+        <img class="hero-plaque" src="assets/brand-plank.png" alt="Логотип ByeByeNeighbor" decoding="async">
+        <div class="watching"><span></span> HE'S WATCHING</div>
+      </div>
+    </section>
 
-    <div class="bbn-card">
-      <h3>Лента игроков</h3>
-      <div id="bbnFeed" class="muted">Загрузка постов…</div>
-    </div>
-  </div>
-</section>
+    <section class="section project-overview">
+      <div class="section-head">
+        <span class="eyebrow">О ПРОЕКТЕ В ДВУХ СЛОВАХ</span>
+        <h2>Свой взгляд на <em>Hello Neighbor Pre-Alpha</em></h2>
+        <p>Здесь собрана информация о том, что уже есть в игре и как менялся проект.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-tile"><span class="overview-symbol">⌖</span><b>2D-приключение</b><p>Игровой мир показан в двухмерном формате: комнаты, коридоры, этажи и подвальные помещения.</p></article>
+        <article class="overview-tile"><span class="overview-symbol">▤</span><b>Три акта</b><p>В третьей сохранённой сборке уже присутствовали все три акта. Подробности каждого собраны в отдельном разделе.</p></article>
+        <article class="overview-tile"><span class="overview-symbol">⌘</span><b>Несколько платформ</b><p>Проект запускается на Windows и Android, а также доступен в браузере. Возможности отличаются.</p></article>
+        <article class="overview-tile"><span class="overview-symbol">⚙</span><b>Разработка в процессе</b><p>Текущая версия — 0.1. Ранние SAVE-сборки сохранены как история разработки.</p></article>
+      </div>
+    </section>
 
-<main id="content">
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> НЕОФИЦИАЛЬНЫЙ ФАНАТСКИЙ ПРОЕКТ</span><h1>ByeBye<span>Neighbor</span></h1><h2>Сбеги от соседа. Выживи в его доме.</h2><p>ByeByeNeighbor — фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha. Это самостоятельный проект Dmitriy, созданный в сотрудничестве с Claude: от первых экспериментов с домом до сборки с тремя актами.</p><div class="hero-actions"><a class="button primary" href="download.html"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg> Скачать игру</a><a class="button secondary" href="about.html">Об игре <span>↗</span></a></div><div class="hero-stats"><span><b>0.1</b><small>ТЕКУЩАЯ ВЕРСИЯ</small></span><span><b>Dmitriy</b><small>РАЗРАБОТЧИК</small></span><span><b>2D</b><small>ФОРМАТ ИГРЫ</small></span></div></div>
-<div class="hero-picture"><div class="hero-orbit"></div><img class="neighbor-cutout" src="assets/neighbor-art.png" alt="Сосед выглядывает из-за двери"><img loading="lazy" decoding="async" class="hero-plaque" src="assets/brand-plank.png" alt="Логотип ByeByeNeighbor"><div class="watching"><span></span> HE'S WATCHING</div></div></section>
-<section class="section project-overview">
-<div class="section-head"><span class="eyebrow">О ПРОЕКТЕ В ДВУХ СЛОВАХ</span><h2>Свой взгляд на <em>Hello Neighbor Pre-Alpha</em></h2><p>Здесь собрана информация о том, что уже есть в игре и как менялся проект.</p></div>
-<div class="overview-grid">
-<article class="overview-tile"><span class="overview-symbol">⌖</span><b>2D-приключение</b><p>Игровой мир показан в двухмерном формате: комнаты, коридоры, этажи и подвальные помещения.</p></article>
-<article class="overview-tile"><span class="overview-symbol">▤</span><b>Три акта</b><p>В третьей сохранённой сборке уже присутствовали все три акта. Подробности каждого собраны в отдельном разделе.</p></article>
-<article class="overview-tile"><span class="overview-symbol">⌘</span><b>Несколько платформ</b><p>Проект запускается на Windows и Android, а также доступен в браузере. Возможности отличаются.</p></article>
-<article class="overview-tile"><span class="overview-symbol">⚙</span><b>Разработка в процессе</b><p>Текущая версия — 0.1. Ранние SAVE-сборки сохранены как история разработки.</p></article>
-</div></section>
-<section class="section home-sections"><div class="section-head"><span class="eyebrow">ИССЛЕДУЙ ПРОЕКТ</span><h2>Добро пожаловать в <em>ByeByeNeighbor</em></h2><p>Выбери раздел, чтобы узнать больше о проекте.</p></div><div class="home-card-grid six">
-<a class="home-card" href="story.html"><span class="home-card-icon">★</span><h3>Сюжет</h3><p>Завязка, три акта, выборы, лор и эпилог.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
-<a class="home-card" href="guide.html"><span class="home-card-icon">⌖</span><h3>Гайд</h3><p>Управление, механики, головоломки и советы.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
-<a class="home-card" href="acts.html"><span class="home-card-icon">01</span><h3>Акты и локации</h3><p>Структура игрового мира и доступные акты.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
-<a class="home-card" href="characters.html"><span class="home-card-icon">02</span><h3>Персонажи</h3><p>Знакомство с персонажами, показанными в проекте.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
-<a class="home-card" href="versions.html"><span class="home-card-icon">03</span><h3>История версий</h3><p>Сохранённые сборки и текущая версия 0.1.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a></div></section>
-<section class="section story-teaser"><div class="section-head"><span class="eyebrow">СЮЖЕТ</span><h2>Дом, подвал и <em>проклятая книга</em></h2><p>Сосед был добрым человеком, пока книга не сделала его тюремщиком шестерых. Проклятие держит всех — и узников, и того, кто их запер.</p></div>
-<div class="teaser-grid"><blockquote class="note-quote"><p>«Дом растёт, пока в нём кто-то боится.»</p><cite>Табличка у ворот · Акт 3</cite></blockquote>
-<blockquote class="note-quote"><p>«Освободится лишь тот, кто проживёт на воле долго.»</p><cite>Страница из старой книги · Акт 1</cite></blockquote>
-<blockquote class="note-quote"><p>«Нас шестеро. Мы не помним, как попали сюда.»</p><cite>Надпись на стене подвала · Акт 2</cite></blockquote></div>
-<div class="hero-actions center"><a class="button primary" href="story.html">Читать сюжет</a><a class="button secondary" href="guide.html">Как играть <span>↗</span></a></div>
-<p class="muted-note">Сюжет содержит спойлеры — на странице их можно скрыть.</p></section></main><footer class="site-footer"><div class="footer-wrap">
-<a class="footer-brand" href="index.html"><span class="brand-stamp">BB</span><span>ByeBye<span class="gold">Neighbor</span></span></a>
-<div class="footer-meta"><span>Разработчик: <b>Dmitriy</b></span><span>Версия: <b>0.1</b></span></div>
-<div class="footer-links"><a href="story.html">Сюжет</a><a href="guide.html">Гайд</a><a href="versions.html">Версии</a><a href="download.html">Скачать</a></div>
-<a class="youtube" href="https://youtube.com/channel/UCFotrBWVtLPVLY-1333QZHg?si=xIk6Sm7FzE_lktGZ" target="_blank" rel="noopener noreferrer"><span class="yt-icon">▶</span> YouTube-канал <span aria-hidden="true">↗</span></a>
-<p class="legal">ByeByeNeighbor — неофициальный фанатский проект по мотивам Hello Neighbor. Hello Neighbor и материалы оригинальной франшизы принадлежат соответствующим правообладателям. Проект не является официальным продуктом.</p>
-</div></footer><button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button><script src="script.js?v=7" defer></script></body></html>
+    <section class="section home-sections">
+      <div class="section-head">
+        <span class="eyebrow">ИССЛЕДУЙ ПРОЕКТ</span>
+        <h2>Добро пожаловать в <em>ByeByeNeighbor</em></h2>
+        <p>Выбери раздел, чтобы узнать больше о проекте.</p>
+      </div>
+      <div class="home-card-grid six">
+        <a class="home-card" href="story.html"><span class="home-card-icon">★</span><h3>Сюжет</h3><p>Завязка, три акта, выборы, лор и эпилог.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+        <a class="home-card" href="guide.html"><span class="home-card-icon">⌖</span><h3>Гайд</h3><p>Управление, механики, головоломки и советы.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+        <a class="home-card" href="acts.html"><span class="home-card-icon">01</span><h3>Акты и локации</h3><p>Структура игрового мира и доступные акты.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+        <a class="home-card" href="characters.html"><span class="home-card-icon">02</span><h3>Персонажи</h3><p>Знакомство с персонажами, показанными в проекте.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+        <a class="home-card" href="versions.html"><span class="home-card-icon">03</span><h3>История версий</h3><p>Сохранённые сборки и текущая версия 0.1.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+        <a class="home-card" href="#community"><span class="home-card-icon">💬</span><h3>Сообщество</h3><p>Лента игроков, скриншоты и отправка баг-репортов.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></a>
+      </div>
+    </section>
+
+    <section class="section story-teaser">
+      <div class="section-head">
+        <span class="eyebrow">СЮЖЕТ</span>
+        <h2>Дом, подвал и <em>проклятая книга</em></h2>
+        <p>Сосед был добрым человеком, пока книга не сделала его тюремщиком шестерых. Проклятие держит всех — и узников, и того, кто их запер.</p>
+      </div>
+      <div class="teaser-grid">
+        <blockquote class="note-quote"><p>«Дом растёт, пока в нём кто-то боится.»</p><cite>Табличка у ворот · Акт 3</cite></blockquote>
+        <blockquote class="note-quote"><p>«Освободится лишь тот, кто проживёт на воле долго.»</p><cite>Страница из старой книги · Акт 1</cite></blockquote>
+        <blockquote class="note-quote"><p>«Нас шестеро. Мы не помним, как попали сюда.»</p><cite>Надпись на стене подвала · Акт 2</cite></blockquote>
+      </div>
+      <div class="hero-actions center">
+        <a class="button primary" href="story.html">Читать сюжет</a>
+        <a class="button secondary" href="guide.html">Как играть <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="muted-note">Сюжет содержит спойлеры — на странице их можно скрыть.</p>
+    </section>
+
+    <section class="section community-section" id="community">
+      <div class="section-head">
+        <span class="eyebrow">ИГРОКИ И БАГ-РЕПОРТЫ</span>
+        <h2>Сообщество <em>ByeByeNeighbor</em></h2>
+        <p>Лента постов, скриншоты и отправка баг-репортов разработчику.</p>
+      </div>
+
+      <div class="community-wrap">
+        <div id="bbnAuthBox" class="bbn-card">
+          <h3>Вход или регистрация</h3>
+          <div class="bbn-grid-2">
+            <input type="text" id="bbnNick" maxlength="20" placeholder="Никнейм (для регистрации)">
+            <input type="email" id="bbnEmail" placeholder="Email">
+          </div>
+          <input type="password" id="bbnPass" placeholder="Пароль (от 6 символов)">
+          <div class="hero-actions">
+            <button class="button primary" id="bbnLogin" type="button">Войти</button>
+            <button class="button secondary" id="bbnRegister" type="button">Регистрация</button>
+          </div>
+          <p class="muted-note">После регистрации проверь почту (и папку «Спам»).</p>
+        </div>
+
+        <div id="bbnUserPanel" class="bbn-card" hidden>
+          <div class="bbn-top">
+            <div>
+              <strong id="bbnUserName">Игрок</strong>
+              <div class="muted" id="bbnLimits">Постов: 0/10 · Картинок: 0/2</div>
+            </div>
+            <button class="button secondary" id="bbnLogout" type="button">Выйти</button>
+          </div>
+          <div id="bbnVerify" class="notice" hidden>
+            Почта не подтверждена. <button class="link-btn" id="bbnResend" type="button">Отправить письмо ещё раз</button>
+          </div>
+          <div id="bbnBan" class="notice" hidden>Аккаунт заблокирован модератором.</div>
+
+          <form id="bbnPostForm" class="bbn-form">
+            <textarea id="bbnPostText" rows="2" maxlength="100" placeholder="Новый пост (до 100 символов)..."></textarea>
+            <div class="bbn-row">
+              <input type="file" id="bbnPostImg" accept="image/png,image/jpeg,image/webp">
+              <span class="muted" id="bbnCounter">0 / 100</span>
+              <button class="button primary" id="bbnPublish" type="submit">Опубликовать</button>
+            </div>
+          </form>
+
+          <details class="special-box bbn-bug">
+            <summary>Сообщить о баге разработчику</summary>
+            <textarea id="bbnBugText" rows="3" maxlength="1000" placeholder="Опиши баг (до 1000 символов)..."></textarea>
+            <button class="button secondary" id="bbnSendBug" type="button">Отправить</button>
+          </details>
+
+          <div id="bbnGodReports" class="bbn-god" hidden>
+            <h3>Входящие баг-репорты (God of BBN)</h3>
+            <div id="bbnGodList" class="muted">Загрузка…</div>
+          </div>
+        </div>
+
+        <div class="bbn-card">
+          <h3>Лента игроков</h3>
+          <div id="bbnFeed" class="muted">Загрузка постов…</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <a class="footer-brand" href="index.html"><span class="brand-stamp">BB</span><span>ByeBye<span class="gold">Neighbor</span></span></a>
+      <div class="footer-meta"><span>Разработчик: <b>Dmitriy</b></span><span>Версия: <b>0.1</b></span></div>
+      <div class="footer-links">
+        <a href="story.html">Сюжет</a>
+        <a href="guide.html">Гайд</a>
+        <a href="versions.html">Версии</a>
+        <a href="#community">Сообщество</a>
+        <a href="download.html">Скачать</a>
+      </div>
+      <a class="youtube" href="https://youtube.com/channel/UCFotrBWVtLPVLY-1333QZHg?si=xIk6Sm7FzE_lktGZ" target="_blank" rel="noopener noreferrer"><span class="yt-icon">▶</span> YouTube-канал <span aria-hidden="true">↗</span></a>
+      <p class="legal">ByeByeNeighbor — неофициальный фанатский проект по мотивам Hello Neighbor. Hello Neighbor и материалы оригинальной франшизы принадлежат соответствующим правообладателям. Проект не является официальным продуктом.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+  <script src="script.js?v=7" defer></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, sendEmailVerification, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      collection, addDoc, query, orderBy, limit, onSnapshot,
+      serverTimestamp, increment, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLNLlvoSC0w2LviGGMWyi6-0ghDotimfc",
+      authDomain: "bbneighbor.firebaseapp.com",
+      projectId: "bbneighbor"
+    };
+    const GOD_UID = "454HHHghsjna67ygu88jhh";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null, profile = null, isGod = false, unsubProfile = null;
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    async function compressBase85(file) {
+      const bmp = await createImageBitmap(file);
+      const max = 480;
+      let { width, height } = bmp;
+      if (width > max || height > max) {
+        if (width > height) { height = Math.round(height * max / width); width = max; }
+        else { width = Math.round(width * max / height); height = max; }
+      }
+      const c = Object.assign(document.createElement("canvas"), { width, height });
+      c.getContext("2d").drawImage(bmp, 0, 0, width, height);
+      const bytes = new Uint8Array(await (await new Promise(r => c.toBlob(r, "image/webp", 0.75))).arrayBuffer());
+      const pad = (4 - (bytes.length % 4)) % 4;
+      const p = new Uint8Array(bytes.length + pad); p.set(bytes);
+      let out = "";
+      for (let i = 0; i < p.length; i += 4) {
+        let n = ((p[i]<<24)|(p[i+1]<<16)|(p[i+2]<<8)|p[i+3]) >>> 0;
+        if (n === 0 && i + 4 <= bytes.length) out += "z";
+        else {
+          let ch = "";
+          for (let j = 0; j < 5; j++) { ch = String.fromCharCode((n % 85) + 33) + ch; n = Math.floor(n / 85); }
+          out += i + 4 > bytes.length ? ch.slice(0, 5 - pad) : ch;
+        }
+      }
+      return out;
+    }
+
+    function decodeBase85(str) {
+      const exp = str.replace(/z/g, "!!!!!");
+      const pad = (5 - (exp.length % 5)) % 5;
+      const p = exp + "u".repeat(pad);
+      const bytes = [];
+      for (let i = 0; i < p.length; i += 5) {
+        let n = 0;
+        for (let j = 0; j < 5; j++) n = n * 85 + (p.charCodeAt(i + j) - 33);
+        bytes.push((n>>>24)&255, (n>>>16)&255, (n>>>8)&255, n&255);
+      }
+      return URL.createObjectURL(new Blob([new Uint8Array(bytes.slice(0, bytes.length - pad))], { type: "image/webp" }));
+    }
+
+    const $ = id => document.getElementById(id);
+    $("bbnPostText").addEventListener("input", () => { $("bbnCounter").textContent = `${$("bbnPostText").value.length} / 100`; });
+
+    $("bbnRegister").onclick = async () => {
+      try {
+        const nick = ($("bbnNick").value.trim() || "Игрок").slice(0, 20);
+        const cred = await createUserWithEmailAndPassword(auth, $("bbnEmail").value.trim(), $("bbnPass").value);
+        await setDoc(doc(db, "users", cred.user.uid), { nickname: nick, isBanned: false, postsCount: 0, imagesCount: 0, role: "player" });
+        await sendEmailVerification(cred.user);
+        alert("Аккаунт создан, письмо подтверждения отправлено.");
+      } catch (e) { alert(e.message); }
+    };
+    $("bbnLogin").onclick = async () => { try { await signInWithEmailAndPassword(auth, $("bbnEmail").value.trim(), $("bbnPass").value); } catch (e) { alert(e.message); } };
+    $("bbnLogout").onclick = () => signOut(auth);
+    $("bbnResend").onclick = async () => { if (currentUser) { await sendEmailVerification(currentUser); alert("Отправлено повторно."); } };
+
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+      if (!user) {
+        isGod = false; profile = null;
+        $("bbnAuthBox").hidden = false; $("bbnUserPanel").hidden = true;
+        return;
+      }
+      $("bbnAuthBox").hidden = true; $("bbnUserPanel").hidden = false;
+      const ref = doc(db, "users", user.uid);
+      if (!(await getDoc(ref)).exists()) {
+        await setDoc(ref, { nickname: "Игрок", isBanned: false, postsCount: 0, imagesCount: 0, role: "player" });
+      }
+      unsubProfile = onSnapshot(ref, snap => {
+        profile = snap.data() || {};
+        isGod = user.uid === GOD_UID || profile.role === "god";
+        $("bbnUserName").innerHTML = isGod ? `<span class="bbn-badge">God of BBN</span>` : esc(profile.nickname);
+        $("bbnLimits").textContent = isGod ? "Режим создателя" : `Постов: ${profile.postsCount||0}/10 · Картинок: ${profile.imagesCount||0}/2`;
+        $("bbnVerify").hidden = user.emailVerified || isGod;
+        $("bbnBan").hidden = !profile.isBanned;
+        $("bbnPostForm").hidden = !!profile.isBanned;
+        $("bbnGodReports").hidden = !isGod;
+        if (isGod) loadReports();
+      });
+    });
+
+    $("bbnPostForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentUser || !profile) return;
+      const text = $("bbnPostText").value.trim();
+      const file = $("bbnPostImg").files[0];
+      if (!text) return alert("Введите текст.");
+      if (!isGod && (profile.postsCount || 0) >= 10) return alert("Лимит 10 постов.");
+      if (!isGod && file && (profile.imagesCount || 0) >= 2) return alert("Лимит 2 картинок.");
+      const btn = $("bbnPublish"); btn.disabled = true;
+      try {
+        const postRef = await addDoc(collection(db, "posts"), {
+          authorId: currentUser.uid,
+          authorName: isGod ? "God of BBN" : profile.nickname,
+          isGodPost: isGod,
+          text: text.slice(0, 100),
+          hasImage: Boolean(file),
+          reportsCount: 0,
+          reportedBy: [],
+          createdAt: serverTimestamp()
+        });
+        if (file) {
+          const base85 = await compressBase85(file);
+          await setDoc(doc(db, "post_images", postRef.id), { authorId: currentUser.uid, base85 });
+        }
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          postsCount: increment(1),
+          imagesCount: increment(file ? 1 : 0),
+          lastActionAt: serverTimestamp()
+        });
+        $("bbnPostText").value = ""; $("bbnPostImg").value = ""; $("bbnCounter").textContent = "0 / 100";
+      } catch (err) { alert(err.message); } finally { btn.disabled = false; }
+    });
+
+    $("bbnSendBug").onclick = async () => {
+      const text = $("bbnBugText").value.trim();
+      if (!text || !currentUser) return;
+      try {
+        await addDoc(collection(db, "game_reports"), { authorId: currentUser.uid, authorName: profile?.nickname || "Игрок", text: text.slice(0, 1000), createdAt: serverTimestamp() });
+        $("bbnBugText").value = ""; alert("Отправлено.");
+      } catch (err) { alert(err.message); }
+    };
+
+    onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(25)), snap => {
+      const feed = $("bbnFeed"); feed.innerHTML = "";
+      if (snap.empty) { feed.textContent = "Постов пока нет."; return; }
+      snap.forEach(d => {
+        const p = d.data(), id = d.id;
+        const el = document.createElement("div"); el.className = "bbn-post";
+        el.innerHTML = `<div class="bbn-top">${p.isGodPost ? `<span class="bbn-badge">God of BBN</span>` : `<strong>${esc(p.authorName)}</strong>`}<span class="muted">${isGod && p.reportsCount ? `Жалоб: ${p.reportsCount}` : ""}</span></div><div>${esc(p.text)}</div><div class="bbn-media"></div><div class="bbn-actions"></div>`;
+        feed.appendChild(el);
+        if (p.hasImage) {
+          getDoc(doc(db, "post_images", id)).then(imgSnap => {
+            if (imgSnap.exists()) {
+              const img = document.createElement("img"); img.src = decodeBase85(imgSnap.data().base85); img.alt = "Вложение поста";
+              el.querySelector(".bbn-media").appendChild(img);
+            }
+          });
+        }
+        const act = el.querySelector(".bbn-actions");
+        if (currentUser && (currentUser.uid === p.authorId || isGod)) {
+          const del = document.createElement("button"); del.className = "button secondary"; del.textContent = "Удалить";
+          del.onclick = async () => {
+            if (!confirm("Удалить пост?")) return;
+            await deleteDoc(doc(db, "posts", id));
+            if (p.hasImage) await deleteDoc(doc(db, "post_images", id));
+            await updateDoc(doc(db, "users", p.authorId), { postsCount: increment(-1), imagesCount: increment(p.hasImage ? -1 : 0) });
+          };
+          act.appendChild(del);
+        }
+        if (currentUser && currentUser.uid !== p.authorId && !p.isGodPost && !(p.reportedBy || []).includes(currentUser.uid)) {
+          const rep = document.createElement("button"); rep.className = "button secondary"; rep.textContent = "Жалоба";
+          rep.onclick = async () => { await updateDoc(doc(db, "posts", id), { reportsCount: increment(1), reportedBy: arrayUnion(currentUser.uid) }); alert("Жалоба отправлена."); };
+          act.appendChild(rep);
+        }
+        if (isGod && currentUser && p.authorId !== currentUser.uid) {
+          const ban = document.createElement("button"); ban.className = "button secondary"; ban.textContent = "Бан";
+          ban.onclick = async () => {
+            if (!confirm("Забанить игрока и удалить пост?")) return;
+            await updateDoc(doc(db, "users", p.authorId), { isBanned: true });
+            await deleteDoc(doc(db, "posts", id));
+            if (p.hasImage) await deleteDoc(doc(db, "post_images", id));
+          };
+          act.appendChild(ban);
+        }
+      });
+    });
+
+    function loadReports() {
+      onSnapshot(query(collection(db, "game_reports"), orderBy("createdAt", "desc"), limit(30)), snap => {
+        const box = $("bbnGodList"); box.innerHTML = "";
+        if (snap.empty) { box.textContent = "Жалоб нет."; return; }
+        snap.forEach(d => {
+          const r = d.data(), row = document.createElement("div"); row.className = "bbn-post";
+          row.innerHTML = `<strong>${esc(r.authorName)}</strong>: ${esc(r.text)}`;
+          const btn = document.createElement("button"); btn.className = "button secondary"; btn.textContent = "Закрыть";
+          btn.onclick = () => deleteDoc(doc(db, "game_reports", d.id));
+          row.appendChild(btn); box.appendChild(row);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
