@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbneighbor.xsph.ru/sitemap.xml
