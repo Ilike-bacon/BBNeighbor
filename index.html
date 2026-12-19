@@ -12,8 +12,70 @@
 <a class="nav-tab" href="facts.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.7 6.1 6.6.6-5 4.4 1.5 6.5-5.8-3.4-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg><span>Факты</span></a>
 <a class="nav-tab" href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Галерея</span></a>
 <a class="nav-tab" href="download.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v4h16v-4"/></svg><span>Скачать</span></a><a class="nav-tab" href="#community"><span>Сообщество</span></a>
-
 </nav></header>
+<section class="section community-section" id="community">
+  <div class="section-head">
+    <span class="eyebrow">ИГРОКИ И БАГ-РЕПОРТЫ</span>
+    <h2>Сообщество <em>ByeByeNeighbor</em></h2>
+    <p>Лента постов, скриншоты и отправка баг-репортов разработчику.</p>
+  </div>
+
+  <div class="community-wrap">
+    <div id="bbnAuthBox" class="bbn-card">
+      <h3>Вход или регистрация</h3>
+      <div class="bbn-grid-2">
+        <input type="text" id="bbnNick" maxlength="20" placeholder="Никнейм (для регистрации)">
+        <input type="email" id="bbnEmail" placeholder="Email">
+      </div>
+      <input type="password" id="bbnPass" placeholder="Пароль (от 6 символов)">
+      <div class="hero-actions">
+        <button class="button primary" id="bbnLogin" type="button">Войти</button>
+        <button class="button secondary" id="bbnRegister" type="button">Регистрация</button>
+      </div>
+      <p class="muted-note">После регистрации проверь почту (и папку «Спам»).</p>
+    </div>
+
+    <div id="bbnUserPanel" class="bbn-card" hidden>
+      <div class="bbn-top">
+        <div>
+          <strong id="bbnUserName">Игрок</strong>
+          <div class="muted" id="bbnLimits">Постов: 0/10 · Картинок: 0/2</div>
+        </div>
+        <button class="button secondary" id="bbnLogout" type="button">Выйти</button>
+      </div>
+      <div id="bbnVerify" class="notice" hidden>
+        Почта не подтверждена. <button class="link-btn" id="bbnResend" type="button">Отправить письмо ещё раз</button>
+      </div>
+      <div id="bbnBan" class="notice" hidden>Аккаунт заблокирован модератором.</div>
+
+      <form id="bbnPostForm" class="bbn-form">
+        <textarea id="bbnPostText" rows="2" maxlength="100" placeholder="Новый пост (до 100 символов)..."></textarea>
+        <div class="bbn-row">
+          <input type="file" id="bbnPostImg" accept="image/png,image/jpeg,image/webp">
+          <span class="muted" id="bbnCounter">0 / 100</span>
+          <button class="button primary" id="bbnPublish" type="submit">Опубликовать</button>
+        </div>
+      </form>
+
+      <details class="special-box bbn-bug">
+        <summary>Сообщить о баге разработчику</summary>
+        <textarea id="bbnBugText" rows="3" maxlength="1000" placeholder="Опиши баг (до 1000 символов)..."></textarea>
+        <button class="button secondary" id="bbnSendBug" type="button">Отправить</button>
+      </details>
+
+      <div id="bbnGodReports" class="bbn-god" hidden>
+        <h3>Входящие баг-репорты (God of BBN)</h3>
+        <div id="bbnGodList" class="muted">Загрузка…</div>
+      </div>
+    </div>
+
+    <div class="bbn-card">
+      <h3>Лента игроков</h3>
+      <div id="bbnFeed" class="muted">Загрузка постов…</div>
+    </div>
+  </div>
+</section>
+
 <main id="content">
 <section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> НЕОФИЦИАЛЬНЫЙ ФАНАТСКИЙ ПРОЕКТ</span><h1>ByeBye<span>Neighbor</span></h1><h2>Сбеги от соседа. Выживи в его доме.</h2><p>ByeByeNeighbor — фанатская 2D-игра по мотивам Hello Neighbor Pre-Alpha. Это самостоятельный проект Dmitriy, созданный в сотрудничестве с Claude: от первых экспериментов с домом до сборки с тремя актами.</p><div class="hero-actions"><a class="button primary" href="download.html"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></svg> Скачать игру</a><a class="button secondary" href="about.html">Об игре <span>↗</span></a></div><div class="hero-stats"><span><b>0.1</b><small>ТЕКУЩАЯ ВЕРСИЯ</small></span><span><b>Dmitriy</b><small>РАЗРАБОТЧИК</small></span><span><b>2D</b><small>ФОРМАТ ИГРЫ</small></span></div></div>
 <div class="hero-picture"><div class="hero-orbit"></div><img class="neighbor-cutout" src="assets/neighbor-art.png" alt="Сосед выглядывает из-за двери"><img loading="lazy" decoding="async" class="hero-plaque" src="assets/brand-plank.png" alt="Логотип ByeByeNeighbor"><div class="watching"><span></span> HE'S WATCHING</div></div></section>
