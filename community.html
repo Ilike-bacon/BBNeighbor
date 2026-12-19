@@ -114,23 +114,24 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
+  import { initializeApp } from "https://gstatic.com/firebase-app.js";
   import {
     getAuth, onAuthStateChanged, signInWithEmailAndPassword,
     createUserWithEmailAndPassword, sendEmailVerification, signOut
-  } from "https://gstatic.com";
+  } from "https://gstatic.com/firebase-auth.js";
   import {
     getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
     collection, addDoc, query, orderBy, limit, onSnapshot,
     serverTimestamp, increment, arrayUnion
-  } from "https://gstatic.com";
+  } from "https://gstatic.com/firebase-firestore.js";
 
   // 1. ВСТАВЬ СЮДА СВОЙ firebaseConfig ИЗ НАСТРОЕК FIREBASE
-  const firebaseConfig = {
-    apiKey: "ВСТАВЬ_СВОЙ_API_KEY",
-    authDomain: "ВСТАВЬ_СВОЙ_AUTH_DOMAIN",
-    projectId: "ВСТАВЬ_СВОЙ_PROJECT_ID"
-  };
+const firebaseConfig = {
+  // Вставь сюда свои ключи из настроек проекта Firebase
+  apiKey: "AIzaSyBLNLlvoSC0w2LviGGMWyi6-0ghDotimfc",
+  authDomain: "bbneighbor.firebaseapp.com",
+  projectId: "bbneighbor"
+};
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
