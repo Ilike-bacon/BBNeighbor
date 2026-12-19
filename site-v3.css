@@ -18,6 +18,23 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 
+.community-wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
+.bbn-card{padding:22px;border:1px solid #354154;border-radius:14px;background:linear-gradient(145deg,#202a39,#151b26)}
+.bbn-card h3{margin:0 0 12px}
+.bbn-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bbn-card input,.bbn-card textarea{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:9px;border:1px solid #3b485b;background:#10151f;color:var(--text)}
+.bbn-top,.bbn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bbn-form{margin-top:14px}
+.bbn-bug{margin-top:14px}
+.bbn-god{margin-top:16px;padding-top:14px;border-top:1px solid #354154}
+.bbn-post{padding:12px 0;border-bottom:1px solid #2b3545}
+.bbn-post:last-child{border-bottom:none}
+.bbn-post img{max-width:100%;max-height:360px;border-radius:10px;margin-top:8px}
+.bbn-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.bbn-badge{padding:2px 8px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:800}
+@media(max-width:650px){.bbn-grid-2{grid-template-columns:1fr}}
+
+
 /* Version links loaded from versions.txt */
 .version-downloads{max-width:850px;margin:54px auto 28px;padding:27px;background:linear-gradient(145deg,#202a3a,#151b26);border:1px solid #3b485b;border-radius:14px;box-shadow:0 12px 30px #0005}
 .version-downloads h2,.download-list-title{display:flex;align-items:center;gap:11px;margin:0 0 8px;font-size:23px}
@@ -57,3 +74,4 @@
 
 /* V6 story page */
 .story-content{max-width:980px}.story-chapter{margin:26px 0;padding:27px 30px;border:1px solid #354154;border-radius:15px;background:linear-gradient(145deg,#202a39,#151b26);box-shadow:0 12px 28px #0004}.story-chapter h2{margin:8px 0 14px;color:#ffe5a0;font-size:27px}.story-chapter p{color:#c0c9d6;line-height:1.85}.chapter-label{display:inline-block;padding:6px 10px;border:1px solid #dcb74b77;border-radius:6px;background:#dcb74b18;color:#f2cc62;font-size:11px;font-weight:800;letter-spacing:1.4px}.story-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}.story-choice{padding:20px;border:1px solid #6b5933;border-radius:12px;background:#1a202b}.story-choice h3{margin:0 0 8px;color:#ffdc80}.story-choice p{margin:0}@media(max-width:650px){.story-chapter{padding:20px 17px}.story-choice-grid{grid-template-columns:1fr}}
+
