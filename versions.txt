@@ -5,7 +5,7 @@
 # Добавляй по одной версии на строку. Название будет показано на сайте.
 # Строки, начинающиеся с #, считаются комментариями и не отображаются.
 
-[Последняя версия на GitHub] = [https://github.com/Ilike-bacon/BBNeighbor/releases]
+[Последняя версия на GitHub(пролистай вниз, нажми на assets и там APK/EXE/TAR.GZ)] = [https://github.com/Ilike-bacon/BBNeighbor/releases]
 
 # Примеры — удали # в начале строки и вставь настоящие ссылки:
 # [Version 2] = [https://example.com/version-2]
