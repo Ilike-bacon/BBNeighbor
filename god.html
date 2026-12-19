@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <meta name="description" content="Панель модерации God of BBN для проекта ByeByeNeighbor.">
+  <title>God Panel — ByeByeNeighbor</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site-v3.css?v=7">
+  <link rel="stylesheet" href="site-v7.css?v=7">
+  <style>
+    .god-wrap{max-width:920px;margin:32px auto;padding:0 16px;display:grid;gap:18px}
+    .bbn-card{padding:22px;border:1px solid #354154;border-radius:14px;background:linear-gradient(145deg,#202a39,#151b26)}
+    .bbn-card.god-border{border-color:var(--gold)}
+    .bbn-top,.bbn-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .bbn-card input,.bbn-card textarea{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:9px;border:1px solid #3b485b;background:#10151f;color:var(--text)}
+    .bbn-post{padding:12px 0;border-bottom:1px solid #2b3545}
+    .bbn-post:last-child{border-bottom:none}
+    .bbn-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .bbn-badge{padding:2px 8px;border-radius:6px;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:800}
+    .god-lock{text-align:center;padding:36px 20px}
+  </style>
+</head>
+<body data-page="god">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ByeByeNeighbor — главная">
+      <span class="brand-stamp">BB</span>
+      <span class="brand-word">ByeBye<span class="gold">Neighbor</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-tab" href="index.html"><span>Главная</span></a>
+      <a class="nav-tab" href="index.html#community"><span>Сообщество</span></a>
+      <a class="nav-tab active" aria-current="page" href="god.html"><span>God Panel</span></a>
+    </nav>
+  </header>
+
+  <main id="content" class="god-wrap">
+    <section id="godAuthCard" class="bbn-card god-lock">
+      <h1>👑 God Panel</h1>
+      <p class="muted">Вход доступен только аккаунту создателя (<code>GOD_UID</code>).</p>
+      <div style="max-width:420px;margin:18px auto 0;text-align:left">
+        <input type="email" id="godEmail" placeholder="Email">
+        <input type="password" id="godPass" placeholder="Пароль">
+        <div class="hero-actions" style="justify-content:center">
+          <button class="button primary" id="godLogin" type="button">Войти</button>
+          <a class="button secondary" href="index.html">На главную</a>
+        </div>
+      </div>
+      <p id="godStatus" class="muted" style="margin-top:14px"></p>
+    </section>
+
+    <section id="godDeniedCard" class="bbn-card god-lock" hidden>
+      <h2>Доступ запрещён</h2>
+      <p class="muted">Этот аккаунт не имеет прав <code>God of BBN</code>.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <button class="button secondary" id="godLogoutDenied" type="button">Выйти</button>
+        <a class="button primary" href="index.html">Вернуться на сайт</a>
+      </div>
+    </section>
+
+    <div id="godWorkspace" hidden style="display:grid;gap:18px">
+      <section class="bbn-card god-border">
+        <div class="bbn-top">
+          <div>
+            <span class="bbn-badge">God of BBN</span>
+            <h1 style="margin:8px 0 4px">Панель управления</h1>
+            <div class="muted" id="godUidInfo"></div>
+          </div>
+          <button class="button secondary" id="godLogout" type="button">Выйти</button>
+        </div>
+      </section>
+
+      <section class="bbn-card">
+        <h3>Входящие баг-репорты</h3>
+        <div id="godReportsList" class="muted">Загрузка…</div>
+      </section>
+
+      <section class="bbn-card">
+        <h3>Модерация постов</h3>
+        <div id="godPostsList" class="muted">Загрузка…</div>
+      </section>
+
+      <section class="bbn-card">
+        <h3>Управление игроками (бан / разбан)</h3>
+        <div class="bbn-row">
+          <input type="text" id="godTargetUid" placeholder="UID игрока из Firestore (users/{uid})" style="margin-bottom:0;flex:1">
+          <button class="button primary" id="godBanBtn" type="button">Забанить</button>
+          <button class="button secondary" id="godUnbanBtn" type="button">Разбанить</button>
+        </div>
+        <p id="godUserMsg" class="muted" style="margin-top:10px"></p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, updateDoc, deleteDoc,
+      collection, query, orderBy, limit, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLNLlvoSC0w2LviGGMWyi6-0ghDotimfc",
+      authDomain: "bbneighbor.firebaseapp.com",
+      projectId: "bbneighbor"
+    };
+    const GOD_UID = "454HHHghsjna67ygu88jhh";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[m]));
+
+    let unsubReports = null;
+    let unsubPosts = null;
+
+    function stopListeners() {
+      if (unsubReports) { unsubReports(); unsubReports = null; }
+      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+    }
+
+    $("godLogin").onclick = async () => {
+      $("godStatus").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("godEmail").value.trim(), $("godPass").value);
+      } catch (e) {
+        $("godStatus").textContent = e?.message || "Ошибка входа.";
+      }
+    };
+
+    const doLogout = () => { stopListeners(); signOut(auth); };
+    $("godLogout").onclick = doLogout;
+    $("godLogoutDenied").onclick = doLogout;
+
+    onAuthStateChanged(auth, user => {
+      stopListeners();
+      if (!user) {
+        $("godAuthCard").hidden = false;
+        $("godDeniedCard").hidden = true;
+        $("godWorkspace").hidden = true;
+        return;
+      }
+      if (user.uid !== GOD_UID) {
+        $("godAuthCard").hidden = true;
+        $("godDeniedCard").hidden = false;
+        $("godWorkspace").hidden = true;
+        return;
+      }
+
+      $("godAuthCard").hidden = true;
+      $("godDeniedCard").hidden = true;
+      $("godWorkspace").hidden = false;
+      $("godUidInfo").textContent = `UID: ${user.uid}`;
+
+      unsubReports = onSnapshot(
+        query(collection(db, "game_reports"), orderBy("createdAt", "desc"), limit(50)),
+        snap => {
+          const box = $("godReportsList");
+          box.innerHTML = "";
+          if (snap.empty) { box.textContent = "Репортов нет."; return; }
+          snap.forEach(d => {
+            const r = d.data();
+            const row = document.createElement("div");
+            row.className = "bbn-post";
+            row.innerHTML = `<div><strong>${esc(r.authorName || "Игрок")}</strong> <span class="muted">(${esc(r.authorId || "")})</span></div><div>${esc(r.text || "")}</div>`;
+            const actions = document.createElement("div");
+            actions.className = "bbn-actions";
+            const closeBtn = document.createElement("button");
+            closeBtn.className = "button secondary";
+            closeBtn.textContent = "Закрыть";
+            closeBtn.onclick = () => deleteDoc(doc(db, "game_reports", d.id));
+            actions.appendChild(closeBtn);
+            row.appendChild(actions);
+            box.appendChild(row);
+          });
+        },
+        err => { $("godReportsList").textContent = err.message; }
+      );
+
+      unsubPosts = onSnapshot(
+        query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50)),
+        snap => {
+          const box = $("godPostsList");
+          box.innerHTML = "";
+          if (snap.empty) { box.textContent = "Постов нет."; return; }
+          snap.forEach(d => {
+            const p = d.data();
+            const row = document.createElement("div");
+            row.className = "bbn-post";
+            row.innerHTML = `<div class="bbn-top"><strong>${esc(p.authorName || "Игрок")}</strong><span class="muted">Жалоб: ${Number(p.reportsCount || 0)}</span></div><div>${esc(p.text || "")}</div>`;
+            const actions = document.createElement("div");
+            actions.className = "bbn-actions";
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "button secondary";
+            delBtn.textContent = "Удалить пост";
+            delBtn.onclick = async () => {
+              if (!confirm("Удалить пост?")) return;
+              await deleteDoc(doc(db, "posts", d.id));
+              if (p.hasImage) await deleteDoc(doc(db, "post_images", d.id)).catch(() => {});
+            };
+            actions.appendChild(delBtn);
+
+            if (p.authorId && p.authorId !== GOD_UID) {
+              const banBtn = document.createElement("button");
+              banBtn.className = "button secondary";
+              banBtn.textContent = "Бан + удалить";
+              banBtn.onclick = async () => {
+                if (!confirm("Забанить автора и удалить пост?")) return;
+                await updateDoc(doc(db, "users", p.authorId), { isBanned: true });
+                await deleteDoc(doc(db, "posts", d.id));
+                if (p.hasImage) await deleteDoc(doc(db, "post_images", d.id)).catch(() => {});
+              };
+              actions.appendChild(banBtn);
+            }
+
+            row.appendChild(actions);
+            box.appendChild(row);
+          });
+        },
+        err => { $("godPostsList").textContent = err.message; }
+      );
+    });
+
+    async function setBanState(isBanned) {
+      const uid = $("godTargetUid").value.trim();
+      if (!uid) return;
+      try {
+        await updateDoc(doc(db, "users", uid), { isBanned });
+        $("godUserMsg").textContent = isBanned ? `Пользователь ${uid} забанен.` : `Пользователь ${uid} разбанен.`;
+      } catch (e) {
+        $("godUserMsg").textContent = e?.message || "Ошибка обновления профиля.";
+      }
+    }
+
+    $("godBanBtn").onclick = () => setBanState(true);
+    $("godUnbanBtn").onclick = () => setBanState(false);
+  </script>
+</body>
+</html>
