@@ -293,7 +293,11 @@
         await setDoc(doc(db, "users", cred.user.uid), { nickname: nick, isBanned: false, postsCount: 0, imagesCount: 0, role: "player" });
         await sendEmailVerification(cred.user);
         alert("Аккаунт создан, письмо подтверждения отправлено.");
-      } catch (e) { alert(e.message); }
+      } catch (e) {
+  alert(e?.code === "auth/email-already-in-use"
+    ? "Этот email уже зарегистрирован. Нажми «Войти»."
+    : (e?.message || "Ошибка регистрации."));
+}
     };
     $("bbnLogin").onclick = async () => { try { await signInWithEmailAndPassword(auth, $("bbnEmail").value.trim(), $("bbnPass").value); } catch (e) { alert(e.message); } };
     $("bbnLogout").onclick = () => signOut(auth);
