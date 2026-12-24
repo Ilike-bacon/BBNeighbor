@@ -11,3 +11,4 @@
 # [Version 2] = [https://example.com/version-2]
 # [Version 0.1] = [https://example.com/version-0-1]
 [Версия 0.2, на Гитхаб, так же пролистай вниз, я тут АПК починил] = [https://github.com/Ilike-bacon/BBNeighbor/releases/tag/v0.2-bbneighbor]
+[короче браузер, как и обещал] = [https://github.com/Ilike-bacon/BBNeighbor/releases/tag/Browser]
